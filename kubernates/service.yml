@@ -1,0 +1,11 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: bitcoin-app
+spec:
+  selector:
+    app: bitcoin-app
+  ports:
+    - port: 80
+      targetPort: 80

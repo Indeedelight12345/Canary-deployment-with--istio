@@ -1,0 +1,20 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: bitcoin-app
+  namespace: 
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - bitcoin-gateway
+  http:
+  - route:
+    - destination:
+        host: bitcoin-app
+        subset: v1
+      weight: 40
+    - destination:
+        host: bitcoin-app
+        subset: v2
+      weight: 60
